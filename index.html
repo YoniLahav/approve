@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src: replace the placeholder with the address from setup page-config. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://zw0rf3bnzj.execute-api.eu-central-1.amazonaws.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Approve</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1 id="title">Approve request</h1>
+  <p id="status" role="status">Loading…</p>
+
+  <section id="task" hidden>
+    <p class="label">The request, exactly as it will run:</p>
+    <div id="brief" class="brief" dir="auto"></div>
+    <dl>
+      <dt>Sites</dt><dd id="sites"></dd>
+      <dt>Away mode</dt><dd id="away"></dd>
+      <dt>Model</dt><dd id="profile"></dd>
+      <dt>Requests in the last hour</dt><dd id="count"></dd>
+      <dt>Expires</dt><dd id="expires"></dd>
+      <dt>ID</dt><dd id="taskid"></dd>
+    </dl>
+    <p id="warning" class="warning" hidden></p>
+    <div class="buttons">
+      <button id="approve" type="button">Approve</button>
+      <button id="decline" type="button" class="secondary">Decline</button>
+    </div>
+  </section>
+
+  <section id="register" hidden>
+    <p class="warning">Key registration, for setup only. If you didn't start this yourself, close the page.</p>
+    <button id="create" type="button">Register</button>
+    <div id="regresult" hidden>
+      <p>Check words (compare with the setup tool):</p>
+      <p id="words" class="words"></p>
+      <p>Copy this into the setup tool:</p>
+      <textarea id="blob" readonly rows="6"></textarea>
+      <button id="copy" type="button" class="secondary">Copy</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
